@@ -169,4 +169,4 @@ The following fictional accounts belong to the local prototype. Use them only wi
 
 ## Group 2
 
-Vishesh Kumar Malathkar, Fahim Mahtab, Hari Shekar Kavitapu, Yogesh Kumar and Manakdeep Kaur
+Yogesh Kumar, Vishesh Kumar Malathkar, Fahim Mahtab, Hari Shekar Kavitapu, and Manakdeep Kaur
