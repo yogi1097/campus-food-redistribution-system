@@ -1,0 +1,327 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --maroon: #9A0000;
+  --maroon-dark: #7A0000;
+  --ink: #111827;
+  --text: #374151;
+  --body: #4B5563;
+  --muted: #6B7280;
+  --faint: #9CA3AF;
+  --line: #E5E7EB;
+  --line-soft: #F0F1F3;
+  --bg: #F9FAFB;
+}
+
+/* ---------- Streamlit chrome ---------- */
+header[data-testid="stHeader"],
+[data-testid="stToolbar"],
+[data-testid="stDecoration"],
+[data-testid="stSidebar"],
+[data-testid="collapsedControl"],
+#MainMenu,
+footer { display: none !important; }
+
+.stApp {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+.stApp button, .stApp input, .stApp textarea { font-family: inherit; }
+
+[data-testid="stMainBlockContainer"],
+.block-container { padding: 0 !important; max-width: 100% !important; }
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"],
+.block-container > [data-testid="stVerticalBlock"] { gap: 0 !important; }
+
+/* ---------- Auth header (Sign in / Create account) ---------- */
+.ah-authbar {
+  height: 80px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 63px 0 40px;
+}
+.ah-authbar-brand { font-size: 21px; font-weight: 700; color: var(--maroon); letter-spacing: -0.01em; }
+.ah-authbar-org { font-size: 15px; font-weight: 500; color: var(--muted); }
+
+/* ---------- Login card ---------- */
+:is(.st-key-login_card, .st-key-signup_card) {
+  width: min(496px, calc(100% - 32px));
+  margin: 77px auto 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 40px;
+  box-sizing: border-box;
+}
+:is(.st-key-login_card, .st-key-signup_card) [data-testid="stVerticalBlock"] { gap: 0 !important; }
+:is(.st-key-login_card, .st-key-signup_card) [data-testid="stElementContainer"] { margin: 0; }
+:is(.st-key-login_card, .st-key-signup_card) [data-testid="stForm"] { border: 0; padding: 0; }
+
+.ah-title { font-size: 32px; line-height: 38px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+.ah-sub { font-size: 16px; line-height: 24px; color: var(--body); margin: 4px 0 28px; }
+
+/* labels */
+:is(.st-key-login_card, .st-key-signup_card) [data-testid="stWidgetLabel"] { margin-bottom: 8px; min-height: 0; }
+:is(.st-key-login_card, .st-key-signup_card) [data-testid="stWidgetLabel"] p {
+  margin: 0; font-size: 15px; line-height: 21px; font-weight: 600; color: var(--text);
+}
+.st-key-login_password { margin-top: 28px !important; }
+
+/* inputs */
+:is(.st-key-login_card, .st-key-signup_card) [data-baseweb="input"] {
+  background: #fff !important;
+  border: 1px solid #D1D5DB !important;
+  border-radius: 8px !important;
+  min-height: 52px;
+}
+:is(.st-key-login_card, .st-key-signup_card) [data-baseweb="base-input"] { background: transparent !important; border: 0 !important; border-radius: 8px !important; }
+:is(.st-key-login_card, .st-key-signup_card) [data-baseweb="input"]:focus-within {
+  border-color: var(--maroon) !important;
+  box-shadow: 0 0 0 3px rgba(154, 0, 0, 0.12);
+}
+:is(.st-key-login_card, .st-key-signup_card) input { height: 50px; padding: 0 16px; font-size: 16px; color: var(--ink); }
+:is(.st-key-login_card, .st-key-signup_card) input::placeholder { color: var(--muted); opacity: 1; }
+[data-testid="InputInstructions"] { display: none !important; }
+
+/* password "Show / Hide" text instead of the eye icon */
+:is(.st-key-login_card, .st-key-signup_card) [data-testid="stTextInputRootElement"] button {
+  background: transparent; border: 0; padding: 0 18px 0 8px; color: var(--muted); width: auto; height: auto;
+}
+:is(.st-key-login_card, .st-key-signup_card) [data-testid="stTextInputRootElement"] button svg { display: none; }
+:is(.st-key-login_card, .st-key-signup_card) [data-testid="stTextInputRootElement"] button::after { content: "Show"; font-size: 15px; font-weight: 400; }
+:is(.st-key-login_card, .st-key-signup_card) [data-testid="stTextInputRootElement"] button[aria-label*="Hide"]::after,
+:is(.st-key-login_card, .st-key-signup_card) [data-testid="stTextInputRootElement"] button[title*="Hide"]::after { content: "Hide"; }
+
+/* forgot password */
+.ah-forgot { margin-top: 28px; text-align: right; line-height: 20px; }
+.ah-forgot a { font-size: 15px; font-weight: 600; color: var(--maroon) !important; text-decoration: none; }
+.ah-forgot a:hover { text-decoration: underline; }
+
+/* buttons */
+:is(.st-key-login_card, .st-key-signup_card) [data-testid="stForm"] button,
+:is(.st-key-signup_btn, .st-key-signin_btn) button {
+  width: 100%; height: 52px; border-radius: 8px; font-size: 16px; font-weight: 600; transition: background .15s;
+}
+:is(.st-key-login_card, .st-key-signup_card) button p { font-size: 16px; font-weight: 600; margin: 0; color: inherit; }
+
+:is(.st-key-login_card, .st-key-signup_card) [data-testid="stForm"] [data-testid="stFormSubmitButton"] { margin-top: 28px; }
+:is(.st-key-login_card, .st-key-signup_card) [data-testid="stForm"] [data-testid="stFormSubmitButton"] button {
+  background: var(--maroon); border: 1px solid var(--maroon); color: #fff;
+}
+:is(.st-key-login_card, .st-key-signup_card) [data-testid="stForm"] [data-testid="stFormSubmitButton"] button:hover {
+  background: var(--maroon-dark); border-color: var(--maroon-dark); color: #fff;
+}
+
+.ah-switch { margin: 28px 0 12px; text-align: center; font-size: 15px; line-height: 22px; color: var(--muted); }
+:is(.st-key-signup_btn, .st-key-signin_btn) button { background: #fff; border: 1px solid var(--maroon); color: var(--maroon); }
+:is(.st-key-signup_btn, .st-key-signin_btn) button:hover { background: #FFF5F5; border-color: var(--maroon); color: var(--maroon); }
+
+:is(.st-key-login_card, .st-key-signup_card) [data-testid="stAlert"] { margin-top: 16px; border-radius: 8px; }
+
+.ah-terms { text-align: center; font-size: 12.5px; color: var(--muted); margin: 96px 16px 0; padding-bottom: 80px; }
+
+/* ---------- Shared footer ---------- */
+.ah-footer { background: #fff; border-top: 1px solid var(--line); padding: 48px 32px 0; }
+.ah-footer a { text-decoration: none; }
+.ah-footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
+.ah-footer-brand { display: flex; align-items: center; gap: 12px; }
+.ah-logo {
+  width: 32px; height: 32px; border-radius: 6px; background: var(--maroon); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700;
+}
+.ah-footer-name { font-size: 17px; font-weight: 700; color: var(--ink); }
+.ah-footer-links { display: flex; gap: 24px; margin-top: 23px; }
+.ah-footer-links a { font-size: 14px; line-height: 20px; color: var(--muted) !important; }
+.ah-footer-links a:hover { color: var(--maroon) !important; }
+.ah-footer-note {
+  max-width: 447px; display: flex; gap: 8px; align-items: flex-start;
+  background: var(--bg); border: 1px solid var(--line-soft); border-radius: 8px; padding: 14px 16px;
+  font-size: 12px; line-height: 16.5px; font-style: italic; color: var(--muted);
+}
+.ah-footer-note svg { flex: none; margin-top: 1px; }
+.ah-footer-bottom {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  border-top: 1px solid var(--line-soft); margin-top: 40px; padding: 30px 0 56px;
+  font-size: 12.5px; line-height: 20px; color: var(--faint);
+}
+.ah-footer-legal { display: flex; gap: 20px; }
+.ah-footer-legal a { color: var(--faint) !important; }
+.ah-footer-legal a:hover { color: var(--maroon) !important; }
+
+/* ---------- Create account (Sign up) overrides: tighter vertical rhythm ---------- */
+.st-key-signup_card { margin-top: 48px; }
+.st-key-signup_card .ah-sub { margin-bottom: 20px; }
+.st-key-signup_email,
+.st-key-signup_password,
+.st-key-signup_confirm { margin-top: 20px !important; }
+.st-key-signup_card [data-testid="stForm"] [data-testid="stFormSubmitButton"] { margin-top: 20px; }
+.st-key-signup_card .ah-switch { margin: 20px 0 12px; }
+.ah-terms.ah-terms-signup { margin-top: 44px; padding-bottom: 38px; }
+
+/* ---------- Force Inter on text (keeps Streamlit's icon font intact) ---------- */
+.stApp, .stApp p, .stApp label, .stApp button, .stApp input, .stApp a, .stApp li,
+.stApp div, .stApp span:not([data-testid="stIconMaterial"]) {
+  font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ================= Student navbar ================= */
+.st-key-navbar,
+.st-key-navbar > [data-testid="stVerticalBlock"] {
+  flex-direction: row !important; align-items: center; gap: 0 !important;
+}
+.st-key-navbar {
+  width: 100%; height: 80px !important; min-height: 80px !important; max-height: 80px !important;
+  padding: 0 48px; box-sizing: border-box; flex-wrap: nowrap !important;
+  background: #fff; border-bottom: 1px solid var(--line);
+}
+.st-key-navbar > div { width: auto !important; flex: 0 0 auto; min-width: 0; }
+
+/* brand */
+.ah-nav-brand { display: flex; align-items: center; gap: 12px; }
+.ah-logo--lg { width: 40px; height: 40px; font-size: 20px; }
+.ah-nav-title { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: #1F2937; white-space: nowrap; }
+
+/* Home / My Orders (sit next to the brand) */
+.st-key-navbar .st-key-nav_home,
+.st-key-navbar .st-key-nav_orders { align-self: flex-start; }
+.st-key-navbar .st-key-nav_home { margin-left: 32px; }
+.st-key-navbar .st-key-nav_orders { margin-left: 24px; margin-right: auto; }
+.st-key-nav_home button, .st-key-nav_orders button {
+  background: transparent !important; border: 0 !important; border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important; box-shadow: none !important;
+  height: 76px !important; min-height: 0 !important; width: auto !important; padding: 4px 0 0 !important;
+  color: var(--muted) !important; font-size: 16px; font-weight: 500;
+}
+.st-key-nav_home button:hover, .st-key-nav_orders button:hover { color: var(--maroon) !important; }
+.st-key-nav_home button[data-testid="stBaseButton-primary"],
+.st-key-nav_orders button[data-testid="stBaseButton-primary"] {
+  color: var(--maroon) !important; border-bottom-color: var(--maroon) !important;
+}
+.st-key-navbar button p { margin: 0; color: inherit !important; font-size: inherit !important; font-weight: inherit !important; }
+
+/* right side: bell | avatar + name + id | logout icon */
+.ah-nav-tools { display: flex; align-items: center; }
+.ah-bell { position: relative; display: inline-flex; }
+.ah-bell-dot { position: absolute; top: -5px; right: -4px; width: 8px; height: 8px; border-radius: 50%; background: #DC2626; }
+.ah-nav-div { width: 1px; height: 36px; background: var(--line); margin: 0 16px 0 24px; }
+.ah-avatar {
+  width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex: none;
+  display: inline-flex; align-items: center; justify-content: center; background: #E5E7EB;
+}
+.ah-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ah-avatar--initials { background: #FDECEC; color: var(--maroon); font-size: 14px; font-weight: 700; }
+.ah-nav-who { display: flex; flex-direction: column; margin-left: 12px; white-space: nowrap; }
+.ah-nav-name { font-size: 15px; line-height: 20px; font-weight: 600; color: var(--ink); }
+.ah-nav-sub { font-size: 12px; line-height: 16px; color: var(--muted); }
+
+.st-key-navbar .st-key-nav_logout { margin-left: 12px; }
+.st-key-nav_logout button {
+  width: 20px !important; height: 20px !important; min-height: 0 !important; padding: 0 !important;
+  border: 0 !important; box-shadow: none !important; font-size: 0 !important; cursor: pointer;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B5563' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpath d='M16 17l5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3C/svg%3E") center / 18px 18px no-repeat !important;
+}
+.st-key-nav_logout button p { display: none; }
+.st-key-nav_logout button:hover { opacity: 0.65; }
+
+/* ================= Student home ================= */
+.st-key-student_main { padding: 40px 32px 0; gap: 0 !important; box-sizing: border-box; width: 100%; }
+.st-key-student_main > [data-testid="stVerticalBlock"] { gap: 0 !important; }
+
+.ah-h1 { font-size: 32px; line-height: 38px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.ah-lead { font-size: 18px; line-height: 28px; color: var(--body); margin-top: 8px; }
+.ah-h2 { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+
+.ah-banner {
+  display: flex; align-items: center; gap: 16px; margin-top: 24px;
+  background: #EFF6FF; border: 1px solid #DBEAFE; border-radius: 8px; padding: 24px 20px;
+}
+.ah-banner-icon {
+  flex: none; width: 32px; height: 32px; border-radius: 50%; background: #3B82F6; color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700;
+}
+.ah-banner-title { font-size: 18px; line-height: 26px; font-weight: 600; color: #1E40AF; }
+.ah-banner-text { font-size: 16px; line-height: 26px; color: #1D4ED8; }
+
+/* dining hall filter */
+.st-key-hall_filter { flex-direction: row !important; align-items: center; gap: 12px !important; margin-top: 40px; flex-wrap: wrap; }
+.st-key-hall_filter > div { width: auto !important; flex: 0 0 auto; }
+.ah-filter-label { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text); margin-right: 10px; }
+.st-key-hall_filter button {
+  height: 36px; min-height: 0; padding: 0 20px; border-radius: 999px; font-size: 14px; font-weight: 500; width: auto;
+}
+.st-key-hall_filter button p { margin: 0; color: inherit !important; font-size: 14px; font-weight: 500; }
+.st-key-hall_filter button[data-testid="stBaseButton-secondary"] { background: #fff; border: 1px solid #D1D5DB; color: var(--text); }
+.st-key-hall_filter button[data-testid="stBaseButton-secondary"]:hover { border-color: var(--maroon); color: var(--maroon); }
+.st-key-hall_filter button[data-testid="stBaseButton-primary"] { background: var(--maroon); border: 1px solid var(--maroon); color: #fff; }
+
+/* section heading */
+.ah-section { margin-top: 40px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.ah-section-sub { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.ah-section-note { display: inline-flex; align-items: center; gap: 6px; }
+.ah-empty { padding: 48px 0; text-align: center; color: var(--muted); font-size: 15px; }
+
+.st-key-student_main [data-testid="stHorizontalBlock"] { margin-bottom: 32px; }
+
+/* food card */
+[class*="st-key-foodcard_"] {
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04); gap: 0 !important; width: 100%; box-sizing: border-box;
+}
+[class*="st-key-foodcard_sold_"] { background: #F9FAFB; }
+
+.ah-fc-img { position: relative; height: 192px; background: #E5E7EB; overflow: hidden; }
+.ah-fc-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ah-fc-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 64px; background: linear-gradient(135deg, #FDE7D3, #F8C9A4); }
+.ah-badge {
+  position: absolute; top: 15px; right: 12px; height: 23px; padding: 0 12px; border-radius: 999px;
+  display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+}
+.ah-badge--ok { background: #DCFCE7; color: #15803D; }
+.ah-badge--low { background: #FEF3C7; color: #B45309; }
+.ah-soldout {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  height: 36px; padding: 0 16px; border-radius: 6px; background: #4B5563; color: #fff;
+  display: inline-flex; align-items: center; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; white-space: nowrap;
+}
+.ah-fc--sold .ah-fc-img img, .ah-fc--sold .ah-fc-ph { opacity: 0.4; filter: grayscale(0.4); }
+
+.ah-fc-body { padding: 24px 24px 0; }
+.ah-fc-head { display: flex; justify-content: space-between; align-items: center; }
+.ah-fc-name { font-size: 20px; line-height: 24px; font-weight: 700; color: var(--ink); }
+.ah-fc-price { font-size: 26px; line-height: 30px; font-weight: 700; color: var(--ink); }
+.ah-fc-loc { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
+
+.ah-fc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.ah-stat { background: #F9FAFB; border: 1px solid transparent; border-radius: 8px; padding: 12px; height: 66px; box-sizing: border-box; }
+.ah-stat-label { font-size: 10px; line-height: 12px; font-weight: 600; letter-spacing: 0.05em; color: var(--muted); }
+.ah-stat-value { margin-top: 4px; font-size: 18px; line-height: 24px; font-weight: 700; color: var(--ink); }
+.ah-stat-value--sm { font-size: 13px; line-height: 24px; font-weight: 600; }
+.ah-stat--low { background: #FFFBEB; border-color: #FEF3C7; }
+.ah-stat--low .ah-stat-label, .ah-stat--low .ah-stat-value { color: #D97706; }
+
+.ah-fc-allergens { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; min-height: 25px; }
+.ah-chip {
+  height: 25px; padding: 0 9px; border-radius: 4px; background: #FFF7ED; border: 1px solid #FDE6D2;
+  display: inline-flex; align-items: center; font-size: 10px; font-weight: 700; letter-spacing: 0.02em; color: #C2410C;
+}
+.ah-chip--label { color: var(--ink); }
+
+.ah-fc--sold .ah-fc-name, .ah-fc--sold .ah-fc-price, .ah-fc--sold .ah-fc-loc { color: #9CA3AF; }
+.ah-fc--sold .ah-stat { background: #F3F4F6; }
+.ah-fc--sold .ah-stat-label, .ah-fc--sold .ah-stat-value { color: #9CA3AF; }
+
+/* card button */
+[class*="st-key-order_"] { margin: 24px 24px 24px !important; width: calc(100% - 48px) !important; }
+[class*="st-key-order_"] button {
+  width: 100%; height: 48px; min-height: 0; border-radius: 6px; border: 0;
+  background: var(--maroon); color: #fff; font-size: 16px; font-weight: 600;
+}
+[class*="st-key-order_"] button p { margin: 0; color: inherit !important; font-size: 16px; font-weight: 600; }
+[class*="st-key-order_"] button:hover { background: var(--maroon-dark); color: #fff; }
+[class*="st-key-order_"] button:disabled { background: #E5E7EB; color: #9CA3AF; opacity: 1; cursor: not-allowed; }
+/* hidden helper that writes the login cookie */
+.st-key-cookie_sync { position: absolute !important; width: 0 !important; height: 0 !important; overflow: hidden; border: 0 !important; padding: 0 !important; }

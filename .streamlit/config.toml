@@ -1,0 +1,15 @@
+# Streamlit configuration
+[theme]
+base = "light"
+primaryColor = "#9A0000"
+backgroundColor = "#F9FAFB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#111827"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[browser]
+gatherUsageStats = false
